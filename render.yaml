@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: smartpark-college
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    envVars:
+      - key: COLLEGE_NAME
+        value: SmartPark University
+      - key: ADMIN_EMAIL
+        value: admin@college.edu
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALERTS_ON
+        value: "true"
+      - key: PUBLIC_URL
+        value: ""   # Render fills this automatically
+      - key: HTTPS
+        value: "true"
+    disk:
+      name: parking-data
+      mountPath: /data
+      sizeGB: 1
